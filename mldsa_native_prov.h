@@ -32,7 +32,10 @@
 int randombytes(uint8_t *out, size_t outlen);
 
 #define MLDSANATIVE_PROV_NAME "mldsa-native-provider"
-#define MLDSANATIVE_PROV_VERSION "0.1.0"
+/* "<ours>[-dev]-<mldsa-native release>", injected by CMake (see CMakeLists.txt). */
+#ifndef MLDSANATIVE_PROV_VERSION
+# define MLDSANATIVE_PROV_VERSION "unknown"
+#endif
 /* Active mldsa-native backend, injected by CMake (see MLDSA_NATIVE_BACKEND). */
 #ifndef MLDSANATIVE_BACKEND_STR
 # define MLDSANATIVE_BACKEND_STR "portable C"
