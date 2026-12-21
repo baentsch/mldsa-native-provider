@@ -31,9 +31,17 @@ independent implementations at
 and, using **only this provider** for the ML-DSA operations, checks that each
 implementation's self-signed trust-anchor certificate verifies and that every
 private-key form they ship (`seed` / `expandedKey` / `both`) loads and signs.
-It currently passes against **7 implementations** (bc, botan, carl-redhound,
-openjdk, ossl35, safelogic, sanctum-secops) across all three levels — **117
-checks, on both OpenSSL 3.4 and 3.5**. Because this provider now supplies the
+The test uses the current corpus (`PQC_CERTS_REF` selects a specific commit
+instead). As of 2026-12-21 it covers **13 implementations** across all three
+levels, on both OpenSSL 3.4 and 3.5.
+
+The corpus is third-party data and can itself be wrong, for example a private
+key that does not belong to the certificate published with it. A failed check
+is therefore reported as a **note** (corpus data), not a failure, when the same
+check passes for at least one other implementation and, on OpenSSL 3.5+, the
+default provider independently reaches the same verdict on that file. Notes are
+printed with their reason, counted in the summary, and listed in the GitHub
+Actions job summary. Any other failed check fails the test. Because this provider now supplies the
 X.509 machinery for ML-DSA below 3.5 (OID/sigid registration + SPKI/PKCS#8
 codecs), the test no longer needs a 3.5 core; it self-skips only without network
 access or if the provider cannot be loaded.
