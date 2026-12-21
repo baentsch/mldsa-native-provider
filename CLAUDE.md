@@ -57,6 +57,13 @@ LD_LIBRARY_PATH=$O/lib64 OPENSSL_MODULES=build $O/bin/openssl list -providers -v
 - `interop`, `tls` and `ietf_interop` skip (exit 77) where they cannot run: below
   3.5, or `ietf_interop` without network. The KAT runs everywhere. A skip is not a
   pass: when a change touches behaviour below 3.5, test on a 3.4 build too.
+- `ietf_interop` tests against the current IETF pqc-certificates corpus
+  (`PQC_CERTS_REF` selects a commit). Corpus data can be wrong: a failed check
+  is only a NOTE if it passes for another implementation and, on 3.5+, the
+  default provider confirms the file itself is faulty; otherwise it is a FAIL.
+  Notes appear in the test output and the GitHub job summary, so read them
+  instead of assuming a green run means nothing was found. Below 3.5 there is no
+  OpenSSL cross-check, so a FAIL on a 3.5 leg outranks a NOTE on a 3.4 leg.
 - **Backend:** `-DMLDSA_NATIVE_BACKEND=AUTO|NATIVE|PORTABLE`. The x86_64 asm in
   mldsa-native is gated on `__AVX2__`, so AVX2/BMI2 flags must reach the
   amalgamation and asm sources, or the build silently ships portable C (about
